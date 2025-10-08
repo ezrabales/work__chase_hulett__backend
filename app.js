@@ -8,7 +8,12 @@ const { errorHandler } = require("./middlewares/errorHandler");
 const NotFoundError = require("./errors/NotFoundError");
 
 const app = express();
-app.use(cors());
+app.use(
+  cors({
+    origin: "https://chase-hulett.crabdance.com",
+    credentials: true,
+  })
+);
 const { PORT = 3001 } = process.env;
 
 mongoose.connect("mongodb://127.0.0.1:27017/chase_hullett_db");
