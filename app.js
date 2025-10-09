@@ -26,7 +26,11 @@ app.use(
 );
 const { PORT = 3001 } = process.env;
 
-mongoose.connect("mongodb://127.0.0.1:27017/chase_hullett_db");
+const mongoUrl =
+  process.env.NODE_ENV === "production"
+    ? process.env.DATABASE_URL
+    : "mongodb://127.0.0.1:27017/wtwr_db";
+mongoose.connect(mongoUrl);
 
 app.use(requestLogger);
 app.use(express.json());
