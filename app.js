@@ -7,10 +7,20 @@ const { requestLogger, errorLogger } = require("./middlewares/logger");
 const { errorHandler } = require("./middlewares/errorHandler");
 const NotFoundError = require("./errors/NotFoundError");
 
+const allowedOrigins = [
+  "https://chase-hulett.crabdance.com",
+  "http://localhost:3000",
+];
 const app = express();
 app.use(
   cors({
-    origin: "https://chase-hulett.crabdance.com",
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
   })
 );
